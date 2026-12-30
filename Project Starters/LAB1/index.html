@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LAB1 Calculator Starter</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">SIA 101 / LAB 1</p>
+        <h1>Calculator Starter</h1>
+        <p class="intro">Build and test your own calculation flow using the activity handout.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="calculator-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">WORKSPACE</p>
+            <h2 id="calculator-title">Try an operation</h2>
+          </div>
+          <span class="status" role="status">Backend not connected</span>
+        </div>
+
+        <form id="calculator-form">
+          <div class="fields">
+            <label>
+              First number
+              <input id="number-one" name="num1" type="number" step="any" placeholder="Enter a value">
+            </label>
+            <label>
+              Operation
+              <select id="operation" name="operation">
+                <option value="">Choose an operation</option>
+                <option value="add">Add</option>
+                <option value="subtract">Subtract</option>
+                <option value="multiply">Multiply</option>
+                <option value="divide">Divide</option>
+              </select>
+            </label>
+            <label>
+              Second number
+              <input id="number-two" name="num2" type="number" step="any" placeholder="Enter a value">
+            </label>
+          </div>
+          <button type="submit" disabled>Calculate</button>
+        </form>
+
+        <div class="result" aria-live="polite">
+          <p class="eyebrow">RESULT</p>
+          <p id="result-value">Your result will appear here.</p>
+        </div>
+      </section>
+
+      <p class="note">Starter only: connect the interface to your own services and add validation and result handling.</p>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
