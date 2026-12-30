@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>User Dashboard</title><link rel="stylesheet" href="/style.css"></head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar"><h1>User Dashboard</h1><button id="logout" class="secondary">Logout</button></header>
+      <section class="card"><h2>Welcome, <span id="name"></span></h2><p id="email"></p></section>
+    </main>
+    <script>
+      const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+      if (!currentUser || currentUser.role !== 'user') window.location.href = '/login.html';
+      else {
+        document.getElementById('name').textContent = currentUser.name;
+        document.getElementById('email').textContent = currentUser.email;
+      }
+      document.getElementById('logout').onclick = () => { sessionStorage.removeItem('currentUser'); window.location.href = '/login.html'; };
+    </script>
+  </body>
+</html>

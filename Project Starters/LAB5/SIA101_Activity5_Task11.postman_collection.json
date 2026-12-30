@@ -1,0 +1,26 @@
+{
+  "info": {
+    "name": "SIA101_Activity5_Task11",
+    "description": "External system charge simulation for Grand Horizon integration lab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Charge 1 - ROBERT SMITH",
+      "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:3000/api/pos/charge","body":{"mode":"raw","raw":"{\n  \"customer_name\":\"ROBERT SMITH\",\n  \"amount\":80\n}","options":{"raw":{"language":"json"}}}}
+    },
+    {
+      "name":"Charge 2 - MICHAEL SCOTT",
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:3000/api/pos/charge","body":{"mode":"raw","raw":"{\n  \"customer_name\":\"MICHAEL SCOTT\",\n  \"amount\":120\n}","options":{"raw":{"language":"json"}}}}
+    },
+    {
+      "name":"Charge 3 - Micheal Scott",
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:3000/api/pos/charge","body":{"mode":"raw","raw":"{\n  \"customer_name\":\"Micheal Scott\",\n  \"amount\":95\n}","options":{"raw":{"language":"json"}}}}
+    },
+    {"name":"Verify Sync Events","request":{"method":"GET","url":"http://localhost:3000/api/sync/log?limit=20"}},
+    {"name":"Verify PMS Folios","request":{"method":"GET","url":"http://localhost:3000/api/pms/data"}},
+    {"name":"Run ETL","request":{"method":"POST","url":"http://localhost:3000/api/etl"}},
+    {"name":"Get MDM Data","request":{"method":"GET","url":"http://localhost:3000/api/mdm/data"}},
+    {"name":"Reset System","request":{"method":"POST","url":"http://localhost:3000/api/reset"}}
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LAB3 Role-Based Login</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="layout">
+      <section class="intro">
+        <p class="eyebrow">SIA 101 / LAB 3</p>
+        <h1>Account and access</h1>
+        <p>A role-based login system backed by a REST API.</p>
+        <div class="role-note">
+          <strong>Build checklist</strong>
+          <ul>
+            <li>Account creation and validation</li>
+            <li>Secure password handling</li>
+            <li>Role-aware access behavior</li>
+          </ul>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="login-title">
+        <p class="eyebrow">SIGN IN</p>
+        <h2 id="login-title">Welcome back</h2>
+        <p class="muted">Use an account created through the API.</p>
+        <form id="login-form">
+          <label>Email<input type="email" name="email" autocomplete="username"></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password"></label>
+          <button type="submit">Login</button>
+        </form>
+        <p class="notice" role="status">Starter page only. Add validation and response handling.</p>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

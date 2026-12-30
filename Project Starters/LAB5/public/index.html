@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grand Horizon Hotel Management System</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><strong>Grand Horizon</strong><small>Hotel Management</small></div>
+  <nav>
+    <button class="nav active" data-view="dashboard">Dashboard</button>
+    <button class="nav" data-view="bookings">Bookings</button>
+    <button class="nav" data-view="rooms">Rooms</button>
+    <button class="nav" data-view="pos">POS Terminal</button>
+    <button class="nav" data-view="mdm">MDM Hub</button>
+    <button class="nav" data-view="labs">Advanced Labs</button>
+    <button class="nav" data-view="sync">Sync Log</button>
+  </nav>
+  <button id="resetBtn" class="reset">Reset System</button>
+</aside>
+<main>
+  <header><h1 id="title">Dashboard</h1><span id="clock"></span></header>
+  <section id="dashboard" class="view active">
+    <div class="kpis">
+      <article><span>Occupancy</span><strong id="occupancy">0%</strong><small id="occupancySub">0 of 0 rooms</small></article>
+      <article><span>Total Revenue</span><strong id="revenue">$0</strong><small>Bookings and folios</small></article>
+      <article><span>Active Bookings</span><strong id="active">0</strong><small>Reserved and checked-in</small></article>
+      <article><span>Today's Activity</span><strong id="today">0</strong><small id="todaySub">0 arrivals / 0 departures</small></article>
+    </div>
+    <div class="grid"><article class="card"><h2>Active Reservations</h2><div id="dashboardReservations"></div></article><article class="card"><h2>Recent Sync Events</h2><div id="miniSync" class="feed"></div></article></div>
+  </section>
+  <section id="bookings" class="view">
+    <article class="card">
+      <h2>New Reservation</h2>
+      <div class="form-grid">
+        <label>Guest Name<input id="guestName"></label><label>Email<input id="email" type="email"></label><label>Phone<input id="phone"></label>
+        <label>Hotel<select id="hotel"></select></label><label>Room<select id="room"></select></label>
+        <label>Check-in<input id="checkIn" type="date"></label><label>Check-out<input id="checkOut" type="date"></label>
+      </div><div class="actions"><strong id="estimate"></strong><button id="createBooking">Create Booking</button></div>
+    </article>
+    <article class="card"><h2>Reservations</h2><div id="bookingTable" class="table"></div></article>
+  </section>
+  <section id="rooms" class="view"><article class="card"><h2>Rooms</h2><div class="filters"><select id="hotelFilter"><option value="">All Hotels</option></select><select id="statusFilter"><option value="">All Statuses</option><option>Available</option><option>Reserved</option><option>Occupied</option></select></div><div id="roomGrid" class="room-grid"></div></article></section>
+  <section id="pos" class="view"><div class="grid">
+    <article class="card"><h2>POS Terminal</h2><label>Guest Name<input id="posName"></label><label>Amount<input id="posAmount" type="number" step="0.01"></label><label><input id="idem" type="checkbox" checked> Use idempotency key</label><button id="chargeBtn">Charge to Room</button><pre id="posStatus"></pre></article>
+    <article class="card"><h2>Checked-In Guests</h2><div id="checkedIn" class="table"></div></article>
+  </div></section>
+  <section id="mdm" class="view"><article class="card"><div class="actions"><h2>Master Data Management</h2><button id="runEtl">Run ETL</button></div><div id="mdmTable" class="table"></div></article></section>
+  <section id="labs" class="view"><div class="grid">
+    <article class="card"><h2>Race Condition Lab</h2><label>Guest<input id="raceName" value="Sarah Connor"></label><div class="form-grid"><label>Terminal A<input id="raceA" type="number" value="50"></label><label>Terminal B<input id="raceB" type="number" value="75"></label></div><div class="actions"><button id="raceUnsafe">Test Unsafe</button><button id="raceSafe">Test Safe</button></div><pre id="raceResult"></pre></article>
+    <article class="card"><h2>Data Virtualization</h2><label>Guest ID<input id="checkoutId" type="number" value="2"></label><button id="checkoutBtn">Generate Receipt</button><pre id="checkoutResult"></pre></article>
+  </div></section>
+  <section id="sync" class="view"><article class="card"><h2>Live Synchronization Log</h2><div id="syncFeed" class="feed"></div></article></section>
+</main>
+<div id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
